@@ -1,5 +1,5 @@
 // public/mods/builtin/particles3d/client.mjs
-// 封面粒子背景（自 ck 社区版 particles 像素级移植，上游 Mineradio）：
+// 封面粒子背景（自 Folia 社区版 particles 像素级移植，上游 Mineradio）：
 // 封面铺成粒子网格，按歌挑形态（丝绸/滚筒/星球/唱片），涟漪随低频扩散，
 // 轨道相机拖动转视角、双击回正，陀螺仪倾斜视差（默认关）。
 // three 与 OrbitControls 随包 vendor（模组客户端无法解析裸包名）。
@@ -102,7 +102,7 @@ export default function activate(folium) {
     folium.registries.backgrounds.register({
         id: 'particles',
         label: { 'zh-CN': '粒子', en: 'Particles' },
-        // 与 ck 社区版的排序一致（sora 50 · particles 55 · sonic 58）。
+        // 与 Folia 社区版的排序一致（sora 50 · particles 55 · sonic 58）。
         order: 55,
         mount: (container, ctx) => mountParticles(container, ctx),
         settings,

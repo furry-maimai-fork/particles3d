@@ -1,13 +1,13 @@
 // public/mods/builtin/particles3d/stage.mjs
 // 封面粒子背景：把封面铺成一格一格的粒子，再让它们被「涟漪」推动。
-// 逐字移植自 ck 社区版 src/components/visualizer/backgrounds/particles/ParticlesBackground.tsx，
+// 逐字移植自 Folia 社区版 src/components/visualizer/backgrounds/particles/ParticlesBackground.tsx，
 // React 壳换成 folium 背景挂载：
 //   · props ← ctx.getSettings()/getTheme()/getCoverUrl()，paused ← ctx.isPaused()（帧内实时读）
-//   · audioBands（ck 的 0..255 MotionValue）← ctx.audio.getBands()（0..1），
-//     bass/mid/treble/lowMid 一一对应，<=0 与 ck 一样当作「无信号」
+//   · audioBands（社区版 的 0..255 MotionValue）← ctx.audio.getBands()（0..1），
+//     bass/mid/treble/lowMid 一一对应，<=0 与 社区版 一样当作「无信号」
 //   · 帧循环 ← ctx.onFrame（宿主退后台自己节流），尺寸 ← ctx.onResize
-//   · 设置/主题/封面变化 = ck 的 effect 依赖变化：整场景销毁重建（ck 就是这么做的）；
-//     暂停/陀螺仪开关不进重建快照 —— ck 里它们也走 ref/实时读，重建会把视角归零
+//   · 设置/主题/封面变化 = 社区版 的 effect 依赖变化：整场景销毁重建（社区版 就是这么做的）；
+//     暂停/陀螺仪开关不进重建快照 —— 社区版 里它们也走 ref/实时读，重建会把视角归零
 //   · 形态的 seed：folium 背景拿不到歌 seed，用封面地址代替（同一首歌同样稳定）
 
 import * as THREE from './vendor/three.module.min.js';
@@ -56,10 +56,10 @@ export const mountParticles = (container, ctx) => {
         return undefined;
     }
 
-    /** 当前这次「整场景构建」的会话；设置/封面/主题变化时销毁重建（= ck 的 effect 重跑）。 */
+    /** 当前这次「整场景构建」的会话；设置/封面/主题变化时销毁重建（= 社区版 的 effect 重跑）。 */
     let session = null;
 
-    /** 参与重建快照的输入：变了就整场景重建（同 ck useEffect 的依赖表）。 */
+    /** 参与重建快照的输入：变了就整场景重建（同 社区版 useEffect 的依赖表）。 */
     const snapshotKey = () => {
         const s = ctx.getSettings();
         const theme = ctx.getTheme();
@@ -295,7 +295,7 @@ export const mountParticles = (container, ctx) => {
 
         /*
          * 轨道相机：拖动转视角、双指缩放、双击回到初始视角。
-         * 陀螺仪开关实时读设置（同 ck 每帧查 store），不参与重建。
+         * 陀螺仪开关实时读设置（同 社区版 每帧查 store），不参与重建。
          */
         const stage = new OrbitStage(camera, {
             distance: baseDistance,
@@ -438,7 +438,7 @@ export const mountParticles = (container, ctx) => {
         const start = performance.now();
 
         /*
-         * 读一个频段值（folium 的 0..1）。与 ck 的 readBand 同一条规矩：
+         * 读一个频段值（folium 的 0..1）。与 Folia 社区版的 readBand 同一条规矩：
          * 不是正数就返回 -1，当作「没有信号」。
          */
         const readBand = (value) => {
@@ -586,7 +586,7 @@ export const mountParticles = (container, ctx) => {
             /*
              * ★ 把 WebGL 的结果拷到一张 2D canvas 上再显示。
              *
-             * 这是 Android WebView 上唯一能上屏的做法（原因见 ck 源码注释：
+             * 这是 Android WebView 上唯一能上屏的做法（原因见 社区版 源码注释：
              * WebGL canvas 放在多层 absolute 嵌套里就是不上屏，同一份内容
              * 画到 2D canvas 上立刻可见）。WebGL 只当离屏的绘图源。
              */
